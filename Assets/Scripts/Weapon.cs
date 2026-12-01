@@ -78,17 +78,27 @@ public class Weapon : MonoBehaviour
     // Everything that happens when the gun fires.
     void Shoot()
     {
-        ProcessRaycast();
+        // Integrate ammo system
 
-        // TODO:
-        // Muzzle flash effect
+        if(ammo.GetCurrentAmmo(ammoType) > 0)
+        {
 
-        PlayMuzzleFlash();
+            ProcessRaycast();
+        
+            // Muzzle flash effect
+            PlayMuzzleFlash();
+
+            ammo.ReduceCurrentAmmo(ammoType);
+
+            // Play a "shoot" sound?
+
+        }
+        
+
+
 
      
 
-        // Integrate ammo system
-        // Play a "shoot" sound?
     }
 
     // Fires the raycast and reports what it hits.
